@@ -1,0 +1,5621 @@
+{
+  "info": {
+    "name": "University Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Select a local or production environment. Set email and password locally and run Start a session. Set resource IDs from list results. Examples illustrate the envelopes. Use real dates in the selected semester."
+  },
+  "item": [
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "Check PostgreSQL and Redis",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /health"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /health"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"database\": \"ready\",\n    \"redis\": \"disabled\",\n    \"google\": false,\n    \"stripe\": true,\n    \"webhooks\": true\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /health"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "Register a student",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Demo Student\",\n    \"email\": \"student@campus7.example\",\n    \"role\": \"STUDENT\",\n    \"active\": true,\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/register",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Start a session",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"role\": \"STUDENT\",\n    \"accessToken\": \"<JWT>\",\n    \"refreshToken\": \"<opaque refresh token>\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/login",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.environment.set(\"accessToken\", data.accessToken);",
+                  "  pm.environment.set(\"refreshToken\", data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rotate a refresh token",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh-token"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /auth/refresh-token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/refresh-token",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh-token"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/refresh-token",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"role\": \"STUDENT\",\n    \"accessToken\": \"<JWT>\",\n    \"refreshToken\": \"<opaque refresh token>\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/refresh-token",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh-token"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /auth/refresh-token",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.environment.set(\"accessToken\", data.accessToken);",
+                  "  pm.environment.set(\"refreshToken\", data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke all sessions",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /auth/logout"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/logout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /auth/logout"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"signedOut\": true\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/auth/logout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /auth/logout"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "My profile and program",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Demo Student\",\n    \"email\": \"student@campus7.example\",\n    \"role\": \"STUDENT\",\n    \"active\": true,\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Update my name",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Applied Science\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Demo Student\",\n    \"email\": \"student@campus7.example\",\n    \"role\": \"STUDENT\",\n    \"active\": true,\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "Create instructor or student",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /admin/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\",\n  \"role\": \"INSTRUCTOR\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\",\n  \"role\": \"INSTRUCTOR\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Demo Student\",\n    \"email\": \"student@campus7.example\",\n    \"role\": \"STUDENT\",\n    \"active\": true,\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Applied Science\",\n  \"role\": \"INSTRUCTOR\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Search accounts by name and role",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/users?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                },
+                {
+                  "key": "role",
+                  "value": "INSTRUCTOR",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "CS",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /admin/users"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    },
+                    {
+                      "key": "role",
+                      "value": "INSTRUCTOR",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "CS",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"name\": \"Demo Student\",\n      \"email\": \"student@campus7.example\",\n      \"role\": \"STUDENT\",\n      \"active\": true,\n      \"programId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    },
+                    {
+                      "key": "role",
+                      "value": "INSTRUCTOR",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "CS",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Assign program or change account access",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users",
+                "{{userId}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /admin/users/{id}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": true,\n  \"programId\": \"{{programId}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{userId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{userId}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users/{id}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"active\": true,\n  \"programId\": \"{{programId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Demo Student\",\n    \"email\": \"student@campus7.example\",\n    \"role\": \"STUDENT\",\n    \"active\": true,\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{userId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{userId}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/users/{id}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"active\": true,\n  \"programId\": \"{{programId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Academic and fee totals",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "stats"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /admin/stats"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "stats"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/stats"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"users\": [\n      {\n        \"role\": \"STUDENT\",\n        \"_count\": 1\n      }\n    ],\n    \"courses\": 1,\n    \"enrollments\": 1,\n    \"sections\": 1,\n    \"collectedCents\": 2500\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "stats"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/stats"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Read critical activity",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/audit-logs?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /admin/audit-logs"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/audit-logs?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "audit-logs"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/audit-logs"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"action\": \"ENROLL\",\n      \"resource\": \"00000000-0000-4000-8000-000000000001\",\n      \"actorId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/admin/audit-logs?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "audit-logs"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /admin/audit-logs"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "departments",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /departments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Applied Science\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/departments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "departments"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /departments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Applied Science\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/departments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "departments"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /departments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "List departments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /departments"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/departments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "departments"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /departments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"name\": \"Applied Science\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/departments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "departments"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /departments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "programs",
+      "item": [
+        {
+          "name": "Create program",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/programs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "programs"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /programs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Applied Science\",\n  \"departmentId\": \"{{departmentId}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/programs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programs"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /programs",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"departmentId\": \"{{departmentId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"departmentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Computer Science\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/programs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programs"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /programs",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"departmentId\": \"{{departmentId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "List programs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/programs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "programs"
+              ],
+              "query": [
+                {
+                  "key": "departmentId",
+                  "value": "{{departmentId}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /programs"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/programs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programs"
+                  ],
+                  "query": [
+                    {
+                      "key": "departmentId",
+                      "value": "{{departmentId}}",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /programs"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"departmentId\": \"00000000-0000-4000-8000-000000000001\",\n      \"name\": \"Computer Science\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/programs",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "programs"
+                  ],
+                  "query": [
+                    {
+                      "key": "departmentId",
+                      "value": "{{departmentId}}",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /programs"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "courses",
+      "item": [
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3,\n  \"programId\": \"{{programId}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/courses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3,\n  \"programId\": \"{{programId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"code\": \"CS202\",\n    \"credits\": 3,\n    \"title\": \"Data Structures\",\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/courses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3,\n  \"programId\": \"{{programId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Find active courses",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/courses?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                },
+                {
+                  "key": "q",
+                  "value": "CS",
+                  "disabled": true
+                },
+                {
+                  "key": "programId",
+                  "value": "{{programId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "code",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "asc",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/courses?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    },
+                    {
+                      "key": "q",
+                      "value": "CS",
+                      "disabled": true
+                    },
+                    {
+                      "key": "programId",
+                      "value": "{{programId}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "code",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "asc",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"page\": 1,\n    \"total\": 1,\n    \"items\": [\n      {\n        \"id\": \"00000000-0000-4000-8000-000000000001\",\n        \"code\": \"CS202\",\n        \"credits\": 3,\n        \"title\": \"Data Structures\",\n        \"programId\": \"00000000-0000-4000-8000-000000000001\"\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/courses?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    },
+                    {
+                      "key": "q",
+                      "value": "CS",
+                      "disabled": true
+                    },
+                    {
+                      "key": "programId",
+                      "value": "{{programId}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "code",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "asc",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Read course with prerequisites",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses/{id}"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses/{id}"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"code\": \"CS202\",\n    \"credits\": 3,\n    \"title\": \"Data Structures\",\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /courses/{id}"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Edit unscheduled course",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /courses/{id}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"code\": \"CS202\",\n    \"credits\": 3,\n    \"title\": \"Data Structures\",\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"CS202\",\n  \"title\": \"Data Structures\",\n  \"credits\": 3\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Archive unscheduled course",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /courses/{id}"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"code\": \"CS202\",\n    \"credits\": 3,\n    \"title\": \"Data Structures\",\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Replace course prerequisites",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{courseId}}/prerequisites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}",
+                "prerequisites"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /courses/{id}/prerequisites",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseIds\": [\n    \"{{prerequisiteId}}\"\n  ]\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}/prerequisites",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}",
+                    "prerequisites"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}/prerequisites",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"courseIds\": [\n    \"{{prerequisiteId}}\"\n  ]\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"code\": \"CS202\",\n    \"credits\": 3,\n    \"title\": \"Data Structures\",\n    \"programId\": \"00000000-0000-4000-8000-000000000001\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/courses/{{courseId}}/prerequisites",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "courses",
+                    "{{courseId}}",
+                    "prerequisites"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /courses/{id}/prerequisites",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"courseIds\": [\n    \"{{prerequisiteId}}\"\n  ]\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "semesters",
+      "item": [
+        {
+          "name": "Open a semester calendar",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/semesters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "semesters"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /semesters",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Applied Science\",\n  \"opens\": \"2027-01-01T00:00:00Z\",\n  \"closes\": \"2027-02-01T00:00:00Z\",\n  \"start\": \"2027-02-02T00:00:00Z\",\n  \"end\": \"2027-06-01T00:00:00Z\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/semesters",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "semesters"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /semesters",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"opens\": \"2027-01-01T00:00:00Z\",\n  \"closes\": \"2027-02-01T00:00:00Z\",\n  \"start\": \"2027-02-02T00:00:00Z\",\n  \"end\": \"2027-06-01T00:00:00Z\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Spring\",\n    \"opens\": \"2027-01-01T00:00:00Z\",\n    \"closes\": \"2027-02-01T00:00:00Z\",\n    \"start\": \"2027-02-02T00:00:00Z\",\n    \"end\": \"2027-06-01T00:00:00Z\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/semesters",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "semesters"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /semesters",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"opens\": \"2027-01-01T00:00:00Z\",\n  \"closes\": \"2027-02-01T00:00:00Z\",\n  \"start\": \"2027-02-02T00:00:00Z\",\n  \"end\": \"2027-06-01T00:00:00Z\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "List semesters",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/semesters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "semesters"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /semesters"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/semesters",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "semesters"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /semesters"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"name\": \"Spring\",\n      \"opens\": \"2027-01-01T00:00:00Z\",\n      \"closes\": \"2027-02-01T00:00:00Z\",\n      \"start\": \"2027-02-02T00:00:00Z\",\n      \"end\": \"2027-06-01T00:00:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/semesters",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "semesters"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /semesters"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "sections",
+      "item": [
+        {
+          "name": "Schedule section and assign teacher",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/sections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /sections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"A\",\n  \"courseId\": \"{{courseId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"capacity\": 25,\n  \"weekday\": 2,\n  \"startMinute\": 540,\n  \"endMinute\": 600\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /sections",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"A\",\n  \"courseId\": \"{{courseId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"capacity\": 25,\n  \"weekday\": 2,\n  \"startMinute\": 540,\n  \"endMinute\": 600\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n    \"courseId\": \"00000000-0000-4000-8000-000000000001\",\n    \"instructorId\": \"00000000-0000-4000-8000-000000000001\",\n    \"capacity\": 25,\n    \"label\": \"A\",\n    \"weekday\": 2,\n    \"startMinute\": 540,\n    \"endMinute\": 595\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /sections",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"A\",\n  \"courseId\": \"{{courseId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"capacity\": 25,\n  \"weekday\": 2,\n  \"startMinute\": 540,\n  \"endMinute\": 600\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "My assigned or program sections",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/sections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections"
+              ],
+              "query": [
+                {
+                  "key": "courseId",
+                  "value": "{{courseId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "semesterId",
+                  "value": "{{semesterId}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections"
+                  ],
+                  "query": [
+                    {
+                      "key": "courseId",
+                      "value": "{{courseId}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "semesterId",
+                      "value": "{{semesterId}}",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n      \"courseId\": \"00000000-0000-4000-8000-000000000001\",\n      \"instructorId\": \"00000000-0000-4000-8000-000000000001\",\n      \"capacity\": 25,\n      \"label\": \"A\",\n      \"weekday\": 2,\n      \"startMinute\": 540,\n      \"endMinute\": 595\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections"
+                  ],
+                  "query": [
+                    {
+                      "key": "courseId",
+                      "value": "{{courseId}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "semesterId",
+                      "value": "{{semesterId}}",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Reassign instructor",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/instructor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "instructor"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /sections/{id}/instructor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instructorId\": \"{{instructorId}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/instructor",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "instructor"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /sections/{id}/instructor",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"{{instructorId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n    \"courseId\": \"00000000-0000-4000-8000-000000000001\",\n    \"instructorId\": \"00000000-0000-4000-8000-000000000001\",\n    \"capacity\": 25,\n    \"label\": \"A\",\n    \"weekday\": 2,\n    \"startMinute\": 540,\n    \"endMinute\": 595\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/instructor",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "instructor"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /sections/{id}/instructor",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"instructorId\": \"{{instructorId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Section students and marks",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/roster",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "roster"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/roster"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/roster",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "roster"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/roster"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n      \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n      \"score\": null,\n      \"points\": null,\n      \"student\": {\n        \"id\": \"00000000-0000-4000-8000-000000000001\",\n        \"name\": \"Demo Student\",\n        \"email\": \"student@campus7.example\",\n        \"role\": \"STUDENT\",\n        \"active\": true,\n        \"programId\": \"00000000-0000-4000-8000-000000000001\"\n      },\n      \"attendance\": [],\n      \"results\": []\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/roster",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "roster"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/roster"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Record daily attendance",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/attendance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "attendance"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR · /sections/{id}/attendance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"date\": \"2027-02-02\",\n  \"present\": true\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "attendance"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/attendance",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"date\": \"2027-02-02\",\n  \"present\": true\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"enrollmentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"present\": true,\n    \"date\": \"2027-02-02T00:00:00Z\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/attendance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "attendance"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/attendance",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"date\": \"2027-02-02\",\n  \"present\": true\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Schedule examination",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "exams"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR · /sections/{id}/exams",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Applied Science\",\n  \"maximum\": 100,\n  \"date\": \"2027-02-02T12:00:00Z\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "exams"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/exams",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"maximum\": 100,\n  \"date\": \"2027-02-02T12:00:00Z\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Final\",\n    \"maximum\": 100,\n    \"date\": \"2027-02-02T12:00:00Z\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "exams"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/exams",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Applied Science\",\n  \"maximum\": 100,\n  \"date\": \"2027-02-02T12:00:00Z\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "View examination schedule",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "exams"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections/{id}/exams"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "exams"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections/{id}/exams"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n      \"name\": \"Final\",\n      \"maximum\": 100,\n      \"date\": \"2027-02-02T12:00:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/exams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "exams"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, INSTRUCTOR, STUDENT · /sections/{id}/exams"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Lock and publish complete results",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "publish"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR · /sections/{id}/publish"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/publish",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "publish"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/publish"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n    \"courseId\": \"00000000-0000-4000-8000-000000000001\",\n    \"instructorId\": \"00000000-0000-4000-8000-000000000001\",\n    \"capacity\": 25,\n    \"label\": \"A\",\n    \"weekday\": 2,\n    \"startMinute\": 540,\n    \"endMinute\": 595\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/publish",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "publish"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /sections/{id}/publish"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Section averages and attendance",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/sections/{{sectionId}}/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections",
+                "{{sectionId}}",
+                "report"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/report"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/report",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "report"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/report"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"grades\": {\n      \"_count\": 1,\n      \"_avg\": {\n        \"score\": 86,\n        \"points\": 3.5\n      }\n    },\n    \"present\": 1,\n    \"recorded\": 1\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/sections/{{sectionId}}/report",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sections",
+                    "{{sectionId}}",
+                    "report"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR, ADMIN · /sections/{id}/report"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "enrollments",
+      "item": [
+        {
+          "name": "Register for a section",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/enrollments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "enrollments"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: STUDENT · /enrollments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sectionId\": \"{{sectionId}}\"\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/enrollments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "enrollments"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /enrollments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sectionId\": \"{{sectionId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n    \"score\": null,\n    \"points\": null\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/enrollments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "enrollments"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /enrollments",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sectionId\": \"{{sectionId}}\"\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "My enrollment and attendance history",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/enrollments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "enrollments"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: STUDENT · /enrollments"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/enrollments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "enrollments"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /enrollments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n      \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n      \"score\": null,\n      \"points\": null\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/enrollments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "enrollments"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /enrollments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "exams",
+      "item": [
+        {
+          "name": "Record a mark",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/exams/{{examId}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exams",
+                "{{examId}}",
+                "results"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: INSTRUCTOR · /exams/{id}/results",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"marks\": 88\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/exams/{{examId}}/results",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exams",
+                    "{{examId}}",
+                    "results"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /exams/{id}/results",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"marks\": 88\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"enrollmentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"examId\": \"00000000-0000-4000-8000-000000000001\",\n    \"marks\": 86\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/exams/{{examId}}/results",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exams",
+                    "{{examId}}",
+                    "results"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: INSTRUCTOR · /exams/{id}/results",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"enrollmentId\": \"{{enrollmentId}}\",\n  \"marks\": 88\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "students",
+      "item": [
+        {
+          "name": "My published results and credit-weighted GPA",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/students/me/transcript",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "me",
+                "transcript"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: STUDENT · /students/me/transcript"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/students/me/transcript",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "students",
+                    "me",
+                    "transcript"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /students/me/transcript"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"credits\": 3,\n    \"gpa\": 3.5,\n    \"semesters\": [\n      {\n        \"semester\": \"Spring\",\n        \"credits\": 3,\n        \"gpa\": 3.5\n      }\n    ],\n    \"records\": [\n      {\n        \"id\": \"00000000-0000-4000-8000-000000000001\",\n        \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n        \"sectionId\": \"00000000-0000-4000-8000-000000000001\",\n        \"score\": 86,\n        \"points\": 3.5\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/students/me/transcript",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "students",
+                    "me",
+                    "transcript"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /students/me/transcript"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "fees",
+      "item": [
+        {
+          "name": "Issue a fee in USD cents",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/fees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fees"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN · /fees",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"description\": \"Semester tuition\",\n  \"amountCents\": 2500\n}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 201,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/fees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /fees",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"description\": \"Semester tuition\",\n  \"amountCents\": 2500\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n    \"description\": \"Tuition\",\n    \"amountCents\": 2500,\n    \"paidAt\": null\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/fees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN · /fees",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"semesterId\": \"{{semesterId}}\",\n  \"description\": \"Semester tuition\",\n  \"amountCents\": 2500\n}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "List fees visible to me",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/fees?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fees"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, STUDENT · /fees"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/fees?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, STUDENT · /fees"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n      \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n      \"description\": \"Tuition\",\n      \"amountCents\": 2500,\n      \"paidAt\": null\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/fees?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, STUDENT · /fees"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Start or resume Stripe Checkout",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/fees/{{feeId}}/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fees",
+                "{{feeId}}",
+                "checkout"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: STUDENT · /fees/{id}/checkout"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/fees/{{feeId}}/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees",
+                    "{{feeId}}",
+                    "checkout"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /fees/{id}/checkout"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"paymentId\": \"00000000-0000-4000-8000-000000000001\",\n    \"checkoutUrl\": \"https://checkout.stripe.com/\",\n    \"state\": \"PENDING\",\n    \"amountCents\": 2500\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/fees/{{feeId}}/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fees",
+                    "{{feeId}}",
+                    "checkout"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /fees/{id}/checkout"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "item": [
+        {
+          "name": "Payment history",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/payments?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: ADMIN, STUDENT · /payments"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, STUDENT · /payments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": [\n    {\n      \"id\": \"00000000-0000-4000-8000-000000000001\",\n      \"state\": \"PENDING\",\n      \"fee\": {\n        \"id\": \"00000000-0000-4000-8000-000000000001\",\n        \"studentId\": \"00000000-0000-4000-8000-000000000001\",\n        \"semesterId\": \"00000000-0000-4000-8000-000000000001\",\n        \"description\": \"Tuition\",\n        \"amountCents\": 2500,\n        \"paidAt\": null\n      }\n    }\n  ]\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: ADMIN, STUDENT · /payments"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Reconcile my payment with Stripe",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/payments/{{paymentId}}/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{paymentId}}",
+                "verify"
+              ],
+              "query": []
+            },
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Allowed roles: STUDENT · /payments/{id}/verify"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "verify"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /payments/{id}/verify"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"state\": \"PAID\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "verify"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Allowed roles: STUDENT · /payments/{id}/verify"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Stripe return and server verification",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/payments/{{paymentId}}/success?session_id={{session_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{paymentId}}",
+                "success"
+              ],
+              "query": [
+                {
+                  "key": "session_id",
+                  "value": "{{session_id}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /payments/{id}/success"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/success?session_id={{session_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "success"
+                  ],
+                  "query": [
+                    {
+                      "key": "session_id",
+                      "value": "{{session_id}}",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /payments/{id}/success"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"state\": \"PAID\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/success?session_id={{session_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "success"
+                  ],
+                  "query": [
+                    {
+                      "key": "session_id",
+                      "value": "{{session_id}}",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /payments/{id}/success"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Expire checkout via signed return link",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/payments/{{paymentId}}/cancel?proof={{proof}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "{{paymentId}}",
+                "cancel"
+              ],
+              "query": [
+                {
+                  "key": "proof",
+                  "value": "{{proof}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Public or signed provider request · /payments/{id}/cancel"
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/cancel?proof={{proof}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "cancel"
+                  ],
+                  "query": [
+                    {
+                      "key": "proof",
+                      "value": "{{proof}}",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /payments/{id}/cancel"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"state\": \"CANCELLED\"\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/{{paymentId}}/cancel?proof={{proof}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "{{paymentId}}",
+                    "cancel"
+                  ],
+                  "query": [
+                    {
+                      "key": "proof",
+                      "value": "{{proof}}",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Public or signed provider request · /payments/{id}/cancel"
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        },
+        {
+          "name": "Verify raw Stripe event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/payments/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payments",
+                "webhook"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Stripe-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Verify raw Stripe event · /payments/webhook — deliver the original signed JSON via Stripe.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "response": [
+            {
+              "name": "Success envelope",
+              "code": 200,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/webhook",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "webhook"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Stripe-Signature",
+                    "value": "{{signature}}"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Verify raw Stripe event · /payments/webhook — deliver the original signed JSON via Stripe.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Operation successful\",\n  \"data\": {\n    \"received\": true\n  }\n}"
+            },
+            {
+              "name": "Error envelope",
+              "code": 400,
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/payments/webhook",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "payments",
+                    "webhook"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Stripe-Signature",
+                    "value": "{{signature}}"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Verify raw Stripe event · /payments/webhook — deliver the original signed JSON via Stripe.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"path\": \"id\",\n      \"message\": \"Invalid UUID\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": []
+        }
+      ]
+    }
+  ]
+}

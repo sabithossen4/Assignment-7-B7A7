@@ -1,0 +1,46 @@
+{
+  "name": "university-management-b7a7",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "postinstall": "prisma generate",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "seed": "tsx prisma/seed.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "docs": "tsx scripts/docs.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "pg": "^8",
+    "express": "^5",
+    "cors": "^2",
+    "helmet": "^8",
+    "zod": "^4",
+    "dotenv": "^17",
+    "jsonwebtoken": "^9",
+    "stripe": "^23",
+    "redis": "^5",
+    "bcryptjs": "^3"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1",
+    "typescript": "^5.9",
+    "tsx": "^4",
+    "tsup": "^8",
+    "prettier": "^3",
+    "@types/node": "^24",
+    "@types/express": "^5",
+    "@types/cors": "^2",
+    "@types/jsonwebtoken": "^9",
+    "@types/pg": "^8"
+  }
+}
